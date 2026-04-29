@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>بوستر كورس البرمجة بالذكاء الاصطناعي | عرض خاص للطلاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background: linear-gradient(145deg, #0a0f1e 0%, #03060c 100%);
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+  /* البوستر الرئيسي */
+  .poster {
+    max-width: 950px;
+    width: 100%;
+    background: linear-gradient(135deg, #111827 0%, #0a0f1a 100%);
+    border-radius: 2.5rem;
+    overflow: hidden;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.5), 0 0 0 2px rgba(0,255,255,0.1), 0 0 20px rgba(0,200,255,0.2);
+    transition: transform 0.3s ease;
+  }
+  .poster:hover {
+    transform: scale(1.01);
+  }
+  /* الهيدر */
+  .header {
+    background: linear-gradient(90deg, #0a2b4e, #0e1a2b);
+    padding: 1.8rem 2rem;
+    text-align: center;
+    border-bottom: 3px solid #00ccff;
+  }
+  .badge {
+    display: inline-block;
+    background: #ffb347;
+    color: #0a0f1e;
+    padding: 0.3rem 1.2rem;
+    border-radius: 60px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 12px #ffaa33;
+  }
+  .header h1 {
+    font-size: 2.3rem;
+    color: #ffffff;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  }
+  .header h1 span {
+    background: linear-gradient(135deg, #00ccff, #ffaa44);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub {
+    color: #bbd4ff;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+  }
+  /* محتوى البوستر */
+  .content {
+    padding: 2rem 2rem 1.8rem;
+  }
+  /* عرض السعر */
+  .price-tag {
+    background: rgba(0, 200, 255, 0.12);
+    border-radius: 40px;
+    padding: 1rem;
+    text-align: center;
+    border: 1px dashed #0af;
+    margin-bottom: 2rem;
+  }
+  .price-tag .price {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #ffdd77;
+    direction: ltr;
+  }
+  .price-tag .price small {
+    font-size: 1.2rem;
+  }
+  .student-note {
+    font-size: 1rem;
+    color: #b0e0ff;
+  }
+  /* شبكة المميزات */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.2rem;
+    margin: 2rem 0;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(4px);
+    padding: 1rem;
+    border-radius: 1.5rem;
+    border-right: 3px solid #0af;
+    transition: 0.2s;
+  }
+  .feature-card:hover {
+    background: rgba(0,150,255,0.1);
+    transform: translateY(-3px);
+  }
+  .feature-card .emoji {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .feature-card h4 {
+    color: #ffdd88;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+  }
+  .feature-card p {
+    color: #cfddee;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  /* ضمان إعادة الكورس */
+  .guarantee {
+    background: linear-gradient(120deg, #1e2a3a, #0f1722);
+    border-radius: 1.8rem;
+    padding: 1.3rem;
+    margin: 1.5rem 0;
+    text-align: center;
+    border: 1px solid #ffb347;
+    box-shadow: 0 0 15px rgba(255,180,70,0.2);
+  }
+  .guarantee .icon {
+    font-size: 2.2rem;
+  }
+  .guarantee strong {
+    color: #ffbc6e;
+    font-size: 1.2rem;
+  }
+  .guarantee p {
+    margin-top: 0.5rem;
+    color: #eef4ff;
+  }
+  /* رابط التسجيل */
+  .cta {
+    text-align: center;
+    margin: 2rem 0 1rem;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(95deg, #00a6ff, #0077ff);
+    padding: 1rem 2.2rem;
+    border-radius: 60px;
+    color: white;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-decoration: none;
+    box-shadow: 0 12px 20px -8px rgba(0,150,255,0.4);
+    transition: 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn:hover {
+    transform: scale(1.02);
+    background: linear-gradient(95deg, #2bb0ff, #0088ff);
+    box-shadow: 0 18px 28px -8px #0077ff80;
+  }
+  .fine-print {
+    font-size: 0.75rem;
+    color: #8a9bc0;
+    text-align: center;
+    margin-top: 1.2rem;
+  }
+  /* الفوتر */
+  .footer {
+    background: #03070f;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #5f7f9e;
+    border-top: 1px solid #1f3a4b;
+  }
+  @media (max-width: 650px) {
+    body { padding: 1rem; }
+    .header h1 { font-size: 1.5rem; }
+    .price-tag .price { font-size: 2.2rem; }
+    .btn { font-size: 1rem; padding: 0.7rem 1.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="header">
+    <div class="badge">🔥 عرض حصري للطلاب 🔥</div>
+    <h1>كورس <span>البرمجة بالذكاء الاصطناعي</span><br>من الصفر إلى الاحتراف</h1>
+    <div class="sub">تعلّم بناء تطبيقات ذكية باستخدام أحدث تقنيات AI</div>
+  </div>
+
+  <div class="content">
+    <div class="price-tag">
+      <span class="price">$25 <small>دولار أمريكي فقط</small></span>
+      <div class="student-note">⭐ سعر خاص للطلاب – خصم يصل إلى 70% ⭐</div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="emoji">🤖</div>
+        <h4>أساسيات الذكاء الاصطناعي</h4>
+        <p>مفاهيم ML, DL مع أمثلة عملية وتمارين حقيقية.</p>
+      </div>
+      <div class="feature-card">
+        <div class="emoji">🐍</div>
+        <h4>برمجة بايثون + مكتبات AI</h4>
+        <p>TensorFlow, PyTorch, Scikit-learn مشاريع تطبيقية.</p>
+      </div>
+      <div class="feature-card">
+        <div class="emoji">🌐</div>
+        <h4>تطوير واجهات ذكية</h4>
+        <p>دمج النماذج مع الويب وإنشاء تطبيقات تفاعلية.</p>
+      </div>
+      <div class="feature-card">
+        <div class="emoji">📁</div>
+        <h4>مشاريع احترافية معتمدة</h4>
+        <p>4 مشاريع كاملة تضاف للسيرة الذاتية.</p>
+      </div>
+      <div class="feature-card">
+        <div class="emoji">🎓</div>
+        <h4>شهادة إتمام معتمدة</h4>
+        <p>معترف بها لدى شركات تقنية رائدة.</p>
+      </div>
+      <div class="feature-card">
+        <div class="emoji">💬</div>
+        <h4>دعم فني ومجتمع طلابي</h4>
+        <p>قناة ديسكورد خاصة، حلول تمارين يومياً.</p>
+      </div>
+    </div>
+
+    <!-- ضمان إعادة الكورس مجاناً -->
+    <div class="guarantee">
+      <div class="icon">🔄 ✅</div>
+      <strong>ضمان إعادة الكورس مجاناً تماماً!</strong>
+      <p>إذا لم تستوعب المحتوى لأي سبب، نقدم لك إعادة الكورس بشكل كامل وبدون أي رسوم إضافية.<br>نضمن فهمك حتى تصبح محترفاً – ثقتك هي أولويتنا.</p>
+    </div>
+
+    <div class="cta">
+      <a href="#" class="btn">🚀 سجل الآن ب 25$ فقط 🚀</a>
+    </div>
+    <div class="fine-print">
+      * العرض ساري للطلاب المسجلين ببطاقة طلابية سارية. يمكن الدفع عبر PayPal أو فودافون كاش.<br>
+      * الضمان يشمل استرداد المبلغ أو إعادة الكورس مجاناً في حال عدم الفهم بعد المحاولة الجادة.
+    </div>
+  </div>
+
+  <div class="footer">
+    📍 تدريب مباشر عبر الإنترنت + تسجيلات للجلسات | مدربين معتمدين في مجال الذكاء الاصطناعي<br>
+    © 2025 أكاديمية البرمجة الذكية – استثمر في مستقبلك اليوم
+  </div>
+</div>
+</body>
+</html>
